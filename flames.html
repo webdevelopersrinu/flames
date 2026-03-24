@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FLAMES Calculator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Background particles */
+    .bg-particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0.15;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* === MAIN LAYOUT === */
+    .main-layout {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* LEFT PANEL — Input */
+    .left-panel {
+      width: 420px;
+      min-width: 420px;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 30px;
+      background: linear-gradient(180deg, #1a1a2e, #16213e);
+      border-right: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 5px 0 30px rgba(0,0,0,0.3);
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #f97316, #ef4444, #ec4899, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 300% 300%;
+      animation: gradientShift 3s ease infinite;
+    }
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .flames-letters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+    .flames-letter {
+      width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      animation: letterPulse 2s ease infinite;
+    }
+    .flames-letter:nth-child(1) { animation-delay: 0s; color: #60a5fa; }
+    .flames-letter:nth-child(2) { animation-delay: 0.15s; color: #f472b6; }
+    .flames-letter:nth-child(3) { animation-delay: 0.3s; color: #fb923c; }
+    .flames-letter:nth-child(4) { animation-delay: 0.45s; color: #a78bfa; }
+    .flames-letter:nth-child(5) { animation-delay: 0.6s; color: #34d399; }
+    .flames-letter:nth-child(6) { animation-delay: 0.75s; color: #fbbf24; }
+    @keyframes letterPulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .input-form { width: 100%; max-width: 340px; }
+
+    .input-group {
+      position: relative;
+      margin: 12px 0;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px 14px 50px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #fff;
+      font-size: 16px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: all 0.4s ease;
+    }
+    .input-group input:focus {
+      border-color: #8b5cf6;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+      background: rgba(139, 92, 246, 0.05);
+    }
+    .input-group input::placeholder { color: rgba(255,255,255,0.3); }
+    .input-icon {
+      position: absolute;
+      left: 16px; top: 50%; transform: translateY(-50%);
+      font-size: 20px;
+      transition: all 0.3s ease;
+    }
+    .input-group input:focus ~ .input-icon {
+      transform: translateY(-50%) scale(1.2);
+    }
+    .input-group input.filled {
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .heart-connector {
+      text-align: center;
+      font-size: 24px;
+      margin: 5px 0;
+      opacity: 0;
+      transition: all 0.5s ease;
+      transform: scale(0);
+    }
+    .heart-connector.active {
+      opacity: 1;
+      transform: scale(1);
+      animation: heartBeat 1s ease infinite;
+    }
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.3); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.2); }
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 14px;
+      border: none;
+      font-size: 18px;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8b5cf6, #ec4899, #f97316);
+      background-size: 200% 200%;
+      color: #fff;
+      transition: all 0.4s ease;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      animation: btnGradient 3s ease infinite;
+    }
+    @keyframes btnGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 14px;
+      border: 2px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: rgba(255,255,255,0.5);
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: none;
+    }
+    .reset-btn.active { display: block; }
+    .reset-btn:hover {
+      border-color: rgba(255,255,255,0.3);
+      color: #fff;
+    }
+
+    /* RIGHT PANEL — Calculation */
+    .right-panel {
+      flex: 1;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 40px;
+    }
+
+    .calc-area {
+      width: 100%;
+      max-width: 700px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Idle state — before calculation */
+    .idle-state {
+      text-align: center;
+      opacity: 0.3;
+      transition: all 0.5s ease;
+    }
+    .idle-state.hidden { display: none; }
+    .idle-icon { font-size: 80px; margin-bottom: 15px; }
+    .idle-text { font-size: 16px; font-weight: 300; }
+
+    /* Active calculation stages — shown one at a time in center */
+    .stage-container {
+      display: none;
+      width: 100%;
+      max-width: 550px;
+    }
+    .stage-container.active { display: flex; flex-direction: column; align-items: center; }
+
+    .step-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 25px 30px;
+      width: 100%;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .step-box.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8b5cf6;
+      margin-bottom: 12px;
+    }
+    .step-subtitle {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 8px;
+    }
+
+    /* Stage indicator dots */
+    .stage-dots {
+      display: none;
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+    .stage-dots.active { display: flex; }
+    .stage-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      transition: all 0.4s ease;
+    }
+    .stage-dot.done { background: #34d399; }
+    .stage-dot.current {
+      background: #8b5cf6;
+      box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+      transform: scale(1.3);
+    }
+
+    /* Letter chips */
+    .letter-display {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+      justify-content: center;
+    }
+    .letter-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      transition: all 0.4s ease;
+    }
+    .letter-chip.cancelled {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.4);
+      text-decoration: line-through;
+      color: #ef4444;
+      animation: cancelShake 0.5s ease;
+    }
+    @keyframes cancelShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px) rotate(-3deg); }
+      75% { transform: translateX(4px) rotate(3deg); }
+    }
+    .letter-chip.remaining {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #34d399;
+      animation: remainGlow 1s ease;
+    }
+    @keyframes remainGlow {
+      0% { box-shadow: 0 0 0 rgba(52, 211, 153, 0); }
+      50% { box-shadow: 0 0 15px rgba(52, 211, 153, 0.4); }
+      100% { box-shadow: 0 0 0 rgba(52, 211, 153, 0); }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      margin: 15px 0 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8b5cf6, #ec4899);
+      border-radius: 2px;
+      width: 0%;
+      transition: width 0.5s ease;
+    }
+
+    /* Count display */
+    .count-num {
+      font-size: 64px;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: countPop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes countPop {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Loader */
+    .loader { text-align: center; padding: 20px; }
+    .loader-ring {
+      display: inline-block;
+      width: 50px; height: 50px;
+      border: 4px solid rgba(139, 92, 246, 0.2);
+      border-top-color: #8b5cf6;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader-text {
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* FLAMES elimination */
+    .flames-elim {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .flame-el {
+      width: 50px; height: 50px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 20px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 2px solid rgba(99, 102, 241, 0.3);
+      transition: all 0.5s ease;
+    }
+    .flame-el.counting {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: #fbbf24;
+      color: #fbbf24;
+      transform: scale(1.15);
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+    .flame-el.eliminated {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+      transform: scale(0.7);
+      opacity: 0.3;
+      text-decoration: line-through;
+    }
+    .flame-el.winner {
+      background: rgba(52, 211, 153, 0.2);
+      border-color: #34d399;
+      color: #34d399;
+      transform: scale(1.4);
+      box-shadow: 0 0 40px rgba(52, 211, 153, 0.5);
+      animation: winnerPulse 0.8s ease infinite;
+    }
+    @keyframes winnerPulse {
+      0%, 100% { box-shadow: 0 0 30px rgba(52, 211, 153, 0.3); }
+      50% { box-shadow: 0 0 50px rgba(52, 211, 153, 0.6); }
+    }
+
+    .round-log {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin: 4px 0;
+      padding: 4px 12px;
+      border-left: 2px solid rgba(255,255,255,0.1);
+      opacity: 0;
+      transform: translateX(-10px);
+      transition: all 0.3s ease;
+    }
+    .round-log.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .round-logs-wrap {
+      max-height: 120px;
+      overflow-y: auto;
+      margin-top: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(139,92,246,0.3) transparent;
+    }
+    .round-logs-wrap::-webkit-scrollbar { width: 3px; }
+    .round-logs-wrap::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 2px; }
+
+    /* Final result */
+    .final-result {
+      text-align: center;
+      padding: 30px 20px;
+      display: none;
+    }
+    .final-result.active {
+      display: block;
+      animation: resultReveal 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes resultReveal {
+      0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .result-emoji {
+      font-size: 100px;
+      margin-bottom: 15px;
+      animation: emojiFloat 2s ease infinite;
+    }
+    @keyframes emojiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .result-label {
+      font-size: 42px;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+    .result-names {
+      font-size: 15px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .theme-F .result-label { color: #60a5fa; }
+    .theme-L .result-label { color: #f472b6; }
+    .theme-A .result-label { color: #fb923c; }
+    .theme-M .result-label { color: #a78bfa; }
+    .theme-E .result-label { color: #ef4444; }
+    .theme-S .result-label { color: #fbbf24; }
+
+    /* Celebration */
+    .celebration {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+    .confetti {
+      position: absolute;
+      width: 10px; height: 10px;
+      top: -10px;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+    .heart-particle {
+      position: absolute;
+      font-size: 20px;
+      top: -30px;
+      animation: heartRain linear forwards;
+    }
+    @keyframes heartRain {
+      0% { transform: translateY(0) rotate(0deg) scale(0.5); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg) scale(1); opacity: 0; }
+    }
+    .ring-particle {
+      position: absolute;
+      font-size: 30px;
+      animation: ringSpin 2s ease-out forwards;
+    }
+    @keyframes ringSpin {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+      100% { transform: scale(0.5) rotate(360deg); opacity: 0; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-10px); }
+      40% { transform: translateX(10px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .main-layout { flex-direction: column; }
+      .left-panel {
+        width: 100%; min-width: unset;
+        height: auto;
+        padding: 30px 20px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+      .right-panel {
+        height: auto;
+        min-height: 60vh;
+        padding: 20px;
+      }
+      body { overflow: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <div class="main-layout">
+
+    <!-- LEFT: Input Panel -->
+    <div class="left-panel" id="leftPanel">
+      <div class="title">FLAMES</div>
+      <div class="flames-letters">
+        <div class="flames-letter">F</div>
+        <div class="flames-letter">L</div>
+        <div class="flames-letter">A</div>
+        <div class="flames-letter">M</div>
+        <div class="flames-letter">E</div>
+        <div class="flames-letter">S</div>
+      </div>
+      <div class="input-form">
+        <div class="input-group">
+          <input type="text" id="name1" placeholder="Enter first name" autocomplete="off">
+          <span class="input-icon">💜</span>
+        </div>
+        <div class="heart-connector" id="heartConn">💕</div>
+        <div class="input-group">
+          <input type="text" id="name2" placeholder="Enter second name" autocomplete="off">
+          <span class="input-icon">💙</span>
+        </div>
+        <button class="btn" id="calcBtn" onclick="startCalculation()">🔥 Calculate 🔥</button>
+        <button class="reset-btn" id="resetBtn" onclick="resetAll()">Try Another Pair</button>
+      </div>
+    </div>
+
+    <!-- RIGHT: Calculation Panel -->
+    <div class="right-panel">
+      <div class="calc-area" id="calcArea">
+
+        <!-- Idle -->
+        <div class="idle-state" id="idleState">
+          <div class="idle-icon">🔮</div>
+          <div class="idle-text">Enter two names to discover<br>what FLAMES has in store...</div>
+        </div>
+
+        <!-- Stage dots -->
+        <div class="stage-dots" id="stageDots">
+          <div class="stage-dot" id="dot0"></div>
+          <div class="stage-dot" id="dot1"></div>
+          <div class="stage-dot" id="dot2"></div>
+          <div class="stage-dot" id="dot3"></div>
+          <div class="stage-dot" id="dot4"></div>
+        </div>
+
+        <!-- Stage 1: Names -->
+        <div class="stage-container" id="stage0"></div>
+        <!-- Stage 2: Cancel letters -->
+        <div class="stage-container" id="stage1"></div>
+        <!-- Stage 3: Count -->
+        <div class="stage-container" id="stage2"></div>
+        <!-- Stage 4: Elimination -->
+        <div class="stage-container" id="stage3"></div>
+        <!-- Stage 5: Result -->
+        <div class="stage-container" id="stage4"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="celebration" id="celebration"></div>
+
+  <script>
+    // Background particles
+    (function() {
+      const container = document.getElementById('bgParticles');
+      const colors = ['#8b5cf6', '#ec4899', '#f97316', '#60a5fa', '#34d399', '#fbbf24'];
+      for (let i = 0; i < 30; i++) {
+        const p = document.createElement('div');
+        p.className = 'bg-particle';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.width = p.style.height = (Math.random() * 8 + 3) + 'px';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        container.appendChild(p);
+      }
+    })();
+
+    const inp1 = document.getElementById('name1');
+    const inp2 = document.getElementById('name2');
+    const heartConn = document.getElementById('heartConn');
+
+    function checkHeart() {
+      if (inp1.value.trim() && inp2.value.trim()) heartConn.classList.add('active');
+      else heartConn.classList.remove('active');
+      inp1.classList.toggle('filled', inp1.value.trim().length > 0);
+      inp2.classList.toggle('filled', inp2.value.trim().length > 0);
+    }
+    inp1.addEventListener('input', checkHeart);
+    inp2.addEventListener('input', checkHeart);
+
+    function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    function showStage(index) {
+      for (let i = 0; i <= 4; i++) {
+        document.getElementById(`stage${i}`).classList.toggle('active', i === index);
+      }
+      // Update dots
+      for (let i = 0; i <= 4; i++) {
+        const dot = document.getElementById(`dot${i}`);
+        dot.classList.remove('done', 'current');
+        if (i < index) dot.classList.add('done');
+        else if (i === index) dot.classList.add('current');
+      }
+    }
+
+    let isRunning = false;
+
+    async function startCalculation() {
+      if (isRunning) return;
+
+      let name1 = inp1.value.trim().toUpperCase().replace(/\s/g, '');
+      let name2 = inp2.value.trim().toUpperCase().replace(/\s/g, '');
+
+      if (!name1 || !name2) {
+        const lp = document.getElementById('leftPanel');
+        lp.style.animation = 'none';
+        lp.offsetHeight;
+        lp.style.animation = 'shake 0.5s ease';
+        return;
+      }
+
+      isRunning = true;
+      const btn = document.getElementById('calcBtn');
+      btn.disabled = true;
+      btn.textContent = 'Calculating...';
+
+      // Hide idle, show dots
+      document.getElementById('idleState').classList.add('hidden');
+      document.getElementById('stageDots').classList.add('active');
+
+      // Clear all stages
+      for (let i = 0; i <= 4; i++) document.getElementById(`stage${i}`).innerHTML = '';
+
+      // ========== STAGE 0: Names ==========
+      showStage(0);
+      const s0 = document.getElementById('stage0');
+      const box0 = document.createElement('div');
+      box0.className = 'step-box';
+      box0.innerHTML = `
+        <div class="step-title">Step 1 — The Names</div>
+        <div style="text-align:center; font-size:24px; font-weight:700; margin:15px 0;">
+          <span style="color:#a78bfa">${name1}</span>
+          <span style="margin:0 15px; color:#f472b6;">💕</span>
+          <span style="color:#60a5fa">${name2}</span>
+        </div>
+        <div class="step-subtitle" style="text-align:center">Let's find out what destiny says...</div>
+      `;
+      s0.appendChild(box0);
+      await delay(100);
+      box0.classList.add('visible');
+
+      await delay(1500);
+
+      // ========== STAGE 1: Cancel Letters ==========
+      showStage(1);
+      const s1 = document.getElementById('stage1');
+
+      let arr1 = name1.split('');
+      let arr2 = name2.split('');
+      let cancelled1 = new Array(arr1.length).fill(false);
+      let cancelled2 = new Array(arr2.length).fill(false);
+
+      for (let i = 0; i < arr1.length; i++) {
+        for (let j = 0; j < arr2.length; j++) {
+          if (!cancelled1[i] && !cancelled2[j] && arr1[i] === arr2[j]) {
+            cancelled1[i] = true;
+            cancelled2[j] = true;
+            break;
+          }
+        }
+      }
+
+      let chips1 = arr1.map((l, i) =>
+        `<span class="letter-chip" id="c1_${i}" data-cancel="${cancelled1[i]}">${l}</span>`
+      ).join('');
+      let chips2 = arr2.map((l, i) =>
+        `<span class="letter-chip" id="c2_${i}" data-cancel="${cancelled2[i]}">${l}</span>`
+      ).join('');
+
+      const box1 = document.createElement('div');
+      box1.className = 'step-box';
+      box1.innerHTML = `
+        <div class="step-title">Step 2 — Cancelling Common Letters</div>
+        <div style="margin:8px 0 4px; font-size:12px; color:rgba(255,255,255,0.4); text-align:center">— ${name1} —</div>
+        <div class="letter-display">${chips1}</div>
+        <div style="margin:12px 0 4px; font-size:12px; color:rgba(255,255,255,0.4); text-align:center">— ${name2} —</div>
+        <div class="letter-display">${chips2}</div>
+        <div class="progress-bar"><div class="progress-fill" id="cancelProgress"></div></div>
+        <div class="step-subtitle" style="text-align:center" id="cancelStatus">Finding common letters...</div>
+      `;
+      s1.appendChild(box1);
+      await delay(100);
+      box1.classList.add('visible');
+
+      await delay(800);
+
+      let totalCancel = cancelled1.filter(Boolean).length;
+      let cancelDone = 0;
+
+      for (let i = 0; i < arr1.length; i++) {
+        if (cancelled1[i]) {
+          let matchJ = -1;
+          for (let j = 0; j < arr2.length; j++) {
+            if (cancelled2[j] && arr2[j] === arr1[i] && !document.getElementById(`c2_${j}`).classList.contains('cancelled')) {
+              matchJ = j;
+              break;
+            }
+          }
+          document.getElementById(`c1_${i}`).classList.add('cancelled');
+          if (matchJ >= 0) document.getElementById(`c2_${matchJ}`).classList.add('cancelled');
+          cancelDone++;
+          document.getElementById('cancelProgress').style.width = (cancelDone / totalCancel * 100) + '%';
+          document.getElementById('cancelStatus').textContent = `Cancelled "${arr1[i]}" — ${cancelDone} of ${totalCancel}`;
+          await delay(600);
+        }
+      }
+
+      await delay(400);
+      for (let i = 0; i < arr1.length; i++) if (!cancelled1[i]) document.getElementById(`c1_${i}`).classList.add('remaining');
+      for (let j = 0; j < arr2.length; j++) if (!cancelled2[j]) document.getElementById(`c2_${j}`).classList.add('remaining');
+      document.getElementById('cancelStatus').textContent = 'Common letters cancelled!';
+
+      await delay(1200);
+
+      // ========== STAGE 2: Count ==========
+      showStage(2);
+      const s2 = document.getElementById('stage2');
+
+      let remaining1 = arr1.filter((_, i) => !cancelled1[i]);
+      let remaining2 = arr2.filter((_, i) => !cancelled2[i]);
+      let count = remaining1.length + remaining2.length;
+
+      const box2 = document.createElement('div');
+      box2.className = 'step-box';
+      box2.innerHTML = `
+        <div class="step-title">Step 3 — Counting Remaining</div>
+        <div style="text-align:center; margin:10px 0; font-size:15px; color:rgba(255,255,255,0.6);">
+          <span style="color:#34d399">${remaining1.join(' ')}</span>
+          <span style="margin:0 8px; color:rgba(255,255,255,0.2)">+</span>
+          <span style="color:#34d399">${remaining2.join(' ')}</span>
+        </div>
+        <div class="loader" id="countLoader">
+          <div class="loader-ring"></div>
+          <div class="loader-text">Counting remaining letters...</div>
+        </div>
+        <div class="count-num" id="countDisplay" style="display:none;"></div>
+        <div class="step-subtitle" style="text-align:center; display:none;" id="countLabel"></div>
+      `;
+      s2.appendChild(box2);
+      await delay(100);
+      box2.classList.add('visible');
+
+      await delay(2000);
+      document.getElementById('countLoader').style.display = 'none';
+      document.getElementById('countDisplay').style.display = 'block';
+      document.getElementById('countDisplay').textContent = count;
+      document.getElementById('countLabel').style.display = 'block';
+      document.getElementById('countLabel').textContent = `${remaining1.length} + ${remaining2.length} = ${count} remaining letters`;
+
+      await delay(1500);
+
+      // ========== STAGE 3: FLAMES Elimination ==========
+      showStage(3);
+      const s3 = document.getElementById('stage3');
+
+      let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+      let flamesLabels = { F: 'Friends', L: 'Love', A: 'Affection', M: 'Marriage', E: 'Enemy', S: 'Sibling' };
+
+      let flameEls = flames.map((l, i) =>
+        `<div class="flame-el" id="fl_${i}">${l}</div>`
+      ).join('');
+
+      const box3 = document.createElement('div');
+      box3.className = 'step-box';
+      box3.innerHTML = `
+        <div class="step-title">Step 4 — FLAMES Elimination</div>
+        <div style="text-align:center; font-size:13px; color:rgba(255,255,255,0.3); margin-bottom:5px;">Counting by ${count} each round</div>
+        <div class="flames-elim" id="flamesElim">${flameEls}</div>
+        <div class="round-logs-wrap"><div id="roundLogs"></div></div>
+      `;
+      s3.appendChild(box3);
+      await delay(100);
+      box3.classList.add('visible');
+
+      await delay(600);
+
+      let activeIndices = [0, 1, 2, 3, 4, 5];
+      let round = 1;
+
+      while (activeIndices.length > 1) {
+        let pos = 0;
+        for (let c = 1; c <= count; c++) {
+          let idx = activeIndices[(c - 1) % activeIndices.length];
+          activeIndices.forEach(ai => {
+            const el = document.getElementById(`fl_${ai}`);
+            if (el && !el.classList.contains('eliminated')) el.classList.remove('counting');
+          });
+          document.getElementById(`fl_${idx}`).classList.add('counting');
+          pos = (c - 1) % activeIndices.length;
+          await delay(100);
+        }
+
+        let elimIdx = activeIndices[pos];
+        let elimLetter = flames[elimIdx];
+        document.getElementById(`fl_${elimIdx}`).classList.remove('counting');
+
+        await delay(300);
+        document.getElementById(`fl_${elimIdx}`).classList.add('eliminated');
+
+        const log = document.createElement('div');
+        log.className = 'round-log';
+        log.innerHTML = `Round ${round}: Eliminated <b style="color:#ef4444">${elimLetter}</b> (${flamesLabels[elimLetter]})`;
+        const logsContainer = document.getElementById('roundLogs');
+        logsContainer.appendChild(log);
+        requestAnimationFrame(() => requestAnimationFrame(() => log.classList.add('visible')));
+        logsContainer.parentElement.scrollTop = logsContainer.parentElement.scrollHeight;
+
+        activeIndices.splice(pos, 1);
+        if (activeIndices.length > 1) {
+          let startFrom = pos % activeIndices.length;
+          activeIndices = [...activeIndices.slice(startFrom), ...activeIndices.slice(0, startFrom)];
+        }
+        round++;
+        await delay(500);
+      }
+
+      let winnerIdx = activeIndices[0];
+      let winnerLetter = flames[winnerIdx];
+      document.getElementById(`fl_${winnerIdx}`).classList.remove('counting');
+      await delay(500);
+      document.getElementById(`fl_${winnerIdx}`).classList.add('winner');
+
+      await delay(1200);
+
+      // ========== STAGE 4: Result ==========
+      showStage(4);
+      const s4 = document.getElementById('stage4');
+
+      let resultData = {
+        F: { emoji: '🤝', label: 'Friends', color: '#60a5fa' },
+        L: { emoji: '❤️', label: 'Love', color: '#f472b6' },
+        A: { emoji: '🥰', label: 'Affection', color: '#fb923c' },
+        M: { emoji: '💍', label: 'Marriage', color: '#a78bfa' },
+        E: { emoji: '⚔️', label: 'Enemy', color: '#ef4444' },
+        S: { emoji: '👨‍👩‍👧', label: 'Sibling', color: '#fbbf24' }
+      };
+
+      let rd = resultData[winnerLetter];
+      const finalBox = document.createElement('div');
+      finalBox.className = `final-result theme-${winnerLetter}`;
+      finalBox.innerHTML = `
+        <div class="result-emoji">${rd.emoji}</div>
+        <div class="result-label">${rd.label}</div>
+        <div class="result-names">${name1} & ${name2}</div>
+      `;
+      s4.appendChild(finalBox);
+      await delay(200);
+      finalBox.classList.add('active');
+
+      // Glow the right panel
+      document.querySelector('.right-panel').style.background =
+        `radial-gradient(circle at center, ${rd.color}11 0%, transparent 70%)`;
+
+      triggerCelebration(winnerLetter, rd.color);
+
+      document.getElementById('resetBtn').classList.add('active');
+      btn.disabled = false;
+      btn.textContent = '🔥 Calculate 🔥';
+      isRunning = false;
+    }
+
+    function triggerCelebration(letter, color) {
+      const cel = document.getElementById('celebration');
+      cel.innerHTML = '';
+
+      if (letter === 'L') {
+        for (let i = 0; i < 40; i++) {
+          const h = document.createElement('div');
+          h.className = 'heart-particle';
+          h.textContent = ['❤️', '💕', '💖', '💗', '💓'][Math.floor(Math.random() * 5)];
+          h.style.left = Math.random() * 100 + '%';
+          h.style.fontSize = (Math.random() * 20 + 14) + 'px';
+          h.style.animationDuration = (Math.random() * 3 + 2) + 's';
+          h.style.animationDelay = (Math.random() * 2) + 's';
+          cel.appendChild(h);
+        }
+      } else if (letter === 'M') {
+        for (let i = 0; i < 25; i++) {
+          const r = document.createElement('div');
+          r.className = 'ring-particle';
+          r.textContent = ['💍', '✨', '🎊', '💐'][Math.floor(Math.random() * 4)];
+          r.style.left = Math.random() * 100 + '%';
+          r.style.top = Math.random() * 100 + '%';
+          r.style.animationDelay = (Math.random() * 2) + 's';
+          cel.appendChild(r);
+        }
+        spawnConfetti(cel, ['#a78bfa', '#c4b5fd', '#ddd6fe', '#f5f3ff', '#fbbf24']);
+      } else if (letter === 'E') {
+        for (let i = 0; i < 20; i++) {
+          const s = document.createElement('div');
+          s.className = 'confetti';
+          s.style.left = Math.random() * 100 + '%';
+          s.style.width = '3px';
+          s.style.height = (Math.random() * 20 + 10) + 'px';
+          s.style.background = ['#ef4444', '#f97316', '#fbbf24'][Math.floor(Math.random() * 3)];
+          s.style.animationDuration = (Math.random() * 1.5 + 0.5) + 's';
+          s.style.animationDelay = (Math.random() * 1) + 's';
+          cel.appendChild(s);
+        }
+      } else {
+        let colors;
+        if (letter === 'F') colors = ['#60a5fa', '#93c5fd', '#3b82f6', '#bfdbfe', '#34d399'];
+        else if (letter === 'A') colors = ['#fb923c', '#fdba74', '#f97316', '#fed7aa', '#fbbf24'];
+        else colors = ['#fbbf24', '#fde68a', '#f59e0b', '#fef3c7', '#34d399'];
+        spawnConfetti(cel, colors);
+      }
+
+      setTimeout(() => cel.innerHTML = '', 5000);
+    }
+
+    function spawnConfetti(container, colors) {
+      for (let i = 0; i < 60; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + '%';
+        c.style.width = (Math.random() * 10 + 5) + 'px';
+        c.style.height = (Math.random() * 10 + 5) + 'px';
+        c.style.background = colors[Math.floor(Math.random() * colors.length)];
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        c.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        c.style.animationDelay = (Math.random() * 1.5) + 's';
+        container.appendChild(c);
+      }
+    }
+
+    function resetAll() {
+      // Reset stages
+      for (let i = 0; i <= 4; i++) {
+        document.getElementById(`stage${i}`).innerHTML = '';
+        document.getElementById(`stage${i}`).classList.remove('active');
+      }
+      document.getElementById('stageDots').classList.remove('active');
+      document.getElementById('idleState').classList.remove('hidden');
+      document.getElementById('resetBtn').classList.remove('active');
+      document.querySelector('.right-panel').style.background = '';
+      document.getElementById('celebration').innerHTML = '';
+      // Reset dots
+      for (let i = 0; i <= 4; i++) {
+        document.getElementById(`dot${i}`).classList.remove('done', 'current');
+      }
+      inp1.value = '';
+      inp2.value = '';
+      inp1.classList.remove('filled');
+      inp2.classList.remove('filled');
+      heartConn.classList.remove('active');
+      inp1.focus();
+    }
+  </script>
+</body>
+</html>
