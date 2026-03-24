@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>FLAMES</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
@@ -236,6 +237,9 @@
       margin-top: 10px;
       font-style: italic;
     }
+
+    .names-display { font-size: 26px; }
+    .names-display span:nth-child(2) { font-size: 20px; }
 
     /* Stage dots */
     .stage-dots {
@@ -482,9 +486,24 @@
       80% { transform: translateX(4px); }
     }
 
-    /* Responsive */
+    /* ── Tablet ── */
+    @media (max-width: 1024px) {
+      .left-panel {
+        width: 340px;
+        min-width: 340px;
+        padding: 40px 28px;
+      }
+      .title { font-size: 40px; letter-spacing: 6px; }
+      .right-panel { padding: 36px; }
+      .calc-area { max-width: 480px; }
+      .step-box { padding: 24px 26px; }
+    }
+
+    /* ── Tablet portrait / large phone ── */
     @media (max-width: 900px) {
       .main-layout { flex-direction: column; }
+      body { overflow: auto; }
+
       .left-panel {
         width: 100%; min-width: unset;
         height: auto;
@@ -492,10 +511,131 @@
       }
       .right-panel {
         height: auto;
-        min-height: 60vh;
-        padding: 24px;
+        min-height: 55vh;
+        padding: 28px 24px;
       }
-      body { overflow: auto; }
+      .calc-area { max-width: 500px; }
+      .stage-container { max-width: 100%; }
+      .step-box { padding: 24px; }
+    }
+
+    /* ── Small tablet ── */
+    @media (max-width: 768px) {
+      .left-panel { padding: 32px 20px; }
+      .title { font-size: 36px; letter-spacing: 5px; }
+      .tagline { font-size: 10px; letter-spacing: 3px; margin-bottom: 28px; }
+      .flames-letters { margin-bottom: 32px; }
+      .input-form { max-width: 100%; }
+      .input-group input { font-size: 14px; padding: 13px 14px 13px 40px; }
+      .btn { padding: 13px; font-size: 13px; letter-spacing: 2px; }
+
+      .right-panel { padding: 24px 18px; }
+      .step-box { padding: 22px 20px; border-radius: 10px; }
+      .step-title { font-size: 9px; letter-spacing: 2.5px; }
+      .count-num { font-size: 64px; }
+      .flame-el { width: 40px; height: 40px; font-size: 16px; border-radius: 7px; }
+      .flames-elim { gap: 8px; }
+      .letter-chip { width: 32px; height: 32px; font-size: 13px; }
+      .result-label { font-size: 36px; }
+      .result-emoji { font-size: 54px; }
+      .names-display { font-size: 22px; }
+      .names-display span:nth-child(2) { font-size: 17px; }
+    }
+
+    /* ── Phone ── */
+    @media (max-width: 480px) {
+      .left-panel { padding: 28px 16px; }
+      .title { font-size: 30px; letter-spacing: 4px; }
+      .tagline { font-size: 9px; letter-spacing: 2.5px; margin-bottom: 22px; }
+      .flames-letters { gap: 4px; margin-bottom: 26px; }
+      .flames-letter { width: 30px; height: 30px; font-size: 11px; border-radius: 5px; }
+      .input-form { max-width: 100%; }
+      .input-group { margin: 8px 0; }
+      .input-group input { padding: 12px 14px 12px 38px; font-size: 14px; border-radius: 7px; }
+      .input-icon { font-size: 12px; left: 13px; }
+      .heart-connector { font-size: 15px; margin: 2px 0; }
+      .btn { padding: 12px; font-size: 12px; letter-spacing: 2px; margin-top: 16px; border-radius: 7px; }
+      .reset-btn { padding: 10px; font-size: 12px; margin-top: 8px; border-radius: 7px; }
+
+      .right-panel { padding: 20px 14px; min-height: 50vh; }
+      .stage-dots { gap: 8px; margin-bottom: 20px; }
+      .stage-dot { width: 6px; height: 6px; }
+      .step-box { padding: 18px 16px; border-radius: 9px; }
+      .step-title { font-size: 9px; letter-spacing: 2px; margin-bottom: 14px; }
+      .step-subtitle { font-size: 11px; }
+
+      .letter-display { gap: 4px; }
+      .letter-chip { width: 28px; height: 28px; font-size: 12px; border-radius: 5px; }
+      .progress-bar { margin: 14px 0 0; }
+
+      .count-num { font-size: 56px; }
+      .loader-ring { width: 28px; height: 28px; }
+      .loader-text { font-size: 11px; }
+
+      .flames-elim { gap: 6px; margin: 16px 0; }
+      .flame-el { width: 36px; height: 36px; font-size: 15px; border-radius: 6px; }
+      .round-log { font-size: 11px; padding: 2px 10px; }
+      .round-logs-wrap { max-height: 90px; margin-top: 10px; }
+
+      .result-emoji { font-size: 48px; margin-bottom: 14px; }
+      .result-label { font-size: 30px; margin-bottom: 8px; }
+      .result-names { font-size: 10px; letter-spacing: 1.5px; }
+      .final-result { padding: 24px 16px; }
+      .names-display { font-size: 19px; word-break: break-all; }
+      .names-display span:nth-child(2) { font-size: 15px; }
+    }
+
+    /* ── Very small phone ── */
+    @media (max-width: 360px) {
+      .left-panel { padding: 24px 12px; }
+      .title { font-size: 26px; letter-spacing: 3px; }
+      .tagline { font-size: 8px; margin-bottom: 18px; }
+      .flames-letters { gap: 3px; margin-bottom: 20px; }
+      .flames-letter { width: 26px; height: 26px; font-size: 10px; }
+      .input-group input { padding: 11px 12px 11px 34px; font-size: 13px; }
+      .input-icon { font-size: 11px; left: 11px; }
+      .btn { padding: 11px; font-size: 11px; }
+
+      .right-panel { padding: 16px 10px; }
+      .step-box { padding: 14px 12px; }
+      .letter-chip { width: 24px; height: 24px; font-size: 10px; border-radius: 4px; }
+      .flame-el { width: 32px; height: 32px; font-size: 13px; }
+      .flames-elim { gap: 5px; }
+      .count-num { font-size: 48px; }
+      .result-label { font-size: 26px; }
+      .result-emoji { font-size: 40px; }
+      .names-display { font-size: 16px; }
+      .names-display span:nth-child(2) { font-size: 13px; }
+    }
+
+    /* ── Landscape phone ── */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .main-layout { flex-direction: row; }
+      .left-panel {
+        width: 280px; min-width: 280px;
+        height: 100vh;
+        padding: 20px 16px;
+      }
+      .title { font-size: 26px; letter-spacing: 4px; margin-bottom: 2px; }
+      .tagline { font-size: 8px; margin-bottom: 14px; }
+      .flames-letters { margin-bottom: 16px; gap: 3px; }
+      .flames-letter { width: 26px; height: 26px; font-size: 10px; }
+      .input-group { margin: 6px 0; }
+      .input-group input { padding: 10px 12px 10px 34px; font-size: 13px; }
+      .heart-connector { font-size: 13px; margin: 1px 0; }
+      .btn { padding: 10px; font-size: 11px; margin-top: 10px; }
+      .reset-btn { padding: 8px; font-size: 11px; margin-top: 6px; }
+      .right-panel {
+        height: 100vh;
+        min-height: unset;
+        padding: 16px;
+        overflow-y: auto;
+      }
+      .step-box { padding: 16px 14px; }
+      .count-num { font-size: 48px; }
+      .flame-el { width: 34px; height: 34px; font-size: 14px; }
+      .result-label { font-size: 28px; }
+      .result-emoji { font-size: 40px; }
     }
   </style>
 </head>
@@ -620,10 +760,10 @@
       box0.className = 'step-box';
       box0.innerHTML = `
         <div class="step-title">Step 1 &mdash; The Names</div>
-        <div style="text-align:center; margin:20px 0; font-family:'Libre Baskerville',serif;">
-          <span style="font-size:26px; font-weight:700; color:#8a6b00;">${name1}</span>
-          <span style="margin:0 16px; font-size:20px; font-style:italic; color:#d4a017;">&amp;</span>
-          <span style="font-size:26px; font-weight:700; color:#8a6b00;">${name2}</span>
+        <div class="names-display" style="text-align:center; margin:20px 0; font-family:'Libre Baskerville',serif;">
+          <span style="font-weight:700; color:#8a6b00;">${name1}</span>
+          <span style="margin:0 12px; font-style:italic; color:#d4a017;">&amp;</span>
+          <span style="font-weight:700; color:#8a6b00;">${name2}</span>
         </div>
         <div class="step-subtitle" style="text-align:center">Let's find out what destiny says...</div>
       `;
