@@ -3,7 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>FLAMES</title>
+
+  <!-- Primary SEO -->
+  <title>FLAMES Calculator - Find Your Relationship Status | Free Love Calculator</title>
+  <meta name="description" content="FLAMES Calculator - Find out if you are Friends, Lovers, Affectionate, Married, Enemies or Siblings. Free online love calculator game. Enter two names and discover your relationship compatibility.">
+  <meta name="keywords" content="FLAMES calculator, love calculator, relationship calculator, FLAMES game, friendship test, love test, compatibility test, name compatibility, FLAMES love game, crush calculator, couple name test, romance calculator, relationship status finder, free love calculator online">
+  <meta name="author" content="Srinu Desetti">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://webdevelopersrinu.github.io/flames/">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FLAMES Calculator - Find Your Relationship Status">
+  <meta property="og:description" content="Enter two names and discover your relationship compatibility. Are you Friends, Lovers, Affectionate, Married, Enemies or Siblings?">
+  <meta property="og:site_name" content="FLAMES Calculator">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FLAMES Calculator - Find Your Relationship Status">
+  <meta name="twitter:description" content="Enter two names and discover your relationship compatibility. Free online FLAMES love calculator game.">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#1c1917">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FLAMES">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "FLAMES Calculator",
+    "description": "Free online FLAMES love calculator. Enter two names to find out if you are Friends, Lovers, Affectionate, Married, Enemies or Siblings.",
+    "url": "https://webdevelopersrinu.github.io/flames/",
+    "applicationCategory": "Entertainment",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Srinu Desetti",
+      "url": "https://www.linkedin.com/in/srinu-desetti/",
+      "sameAs": [
+        "https://www.linkedin.com/in/srinu-desetti/",
+        "https://github.com/webdevelopersrinu"
+      ]
+    }
+  }
+  </script>
+
+  <!-- FAQ Schema for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is FLAMES?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "FLAMES stands for Friends, Love, Affection, Marriage, Enemy, and Siblings. It is a popular fun game used to find the relationship status between two people by cancelling common letters in their names and counting the remaining letters."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the FLAMES calculator work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The FLAMES calculator takes two names, cancels out the common letters between them, counts the remaining letters, and uses that count to eliminate letters from the word FLAMES one by one until a single letter remains, revealing the relationship type."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does each letter in FLAMES mean?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "F stands for Friends, L stands for Love, A stands for Affection, M stands for Marriage, E stands for Enemy, and S stands for Siblings."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SMVNF8WJRN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-SMVNF8WJRN');
+  </script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
 
@@ -43,7 +141,7 @@
       font-weight: 700;
       letter-spacing: 8px;
       color: #d4a017;
-      margin-bottom: 4px;
+      margin: 0 0 4px;
     }
 
     .tagline {
@@ -637,6 +735,15 @@
       .result-label { font-size: 28px; }
       .result-emoji { font-size: 40px; }
     }
+    /* SEO content - visible to crawlers, hidden from UI */
+    .seo-content {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+    }
   </style>
 </head>
 <body>
@@ -645,7 +752,7 @@
 
     <!-- LEFT: Input Panel -->
     <div class="left-panel" id="leftPanel">
-      <div class="title">FLAMES</div>
+      <h1 class="title">FLAMES</h1>
       <div class="tagline">Find your connection</div>
       <div class="flames-letters">
         <div class="flames-letter">F</div>
@@ -699,6 +806,29 @@
 
   <div class="celebration" id="celebration"></div>
 
+  <!-- SEO Content - visually hidden but crawlable -->
+  <article class="seo-content" aria-label="About FLAMES Calculator">
+    <h1>FLAMES Calculator - Free Online Love & Relationship Game</h1>
+    <p>FLAMES is a popular fun game that determines the relationship between two people. FLAMES stands for <strong>Friends, Love, Affection, Marriage, Enemy, and Siblings</strong>. This free online FLAMES calculator takes two names, cancels out the common letters, counts the remaining letters, and uses that count to find the final result from the word FLAMES.</p>
+    <h2>How to Play FLAMES</h2>
+    <p>Enter the first person's name and the second person's name. The calculator will automatically cancel common letters between both names, count the remaining letters, and eliminate letters from FLAMES one by one. The last remaining letter reveals your relationship status.</p>
+    <h2>What Does Each Letter Mean?</h2>
+    <ul>
+      <li><strong>F - Friends:</strong> You share a beautiful friendship bond.</li>
+      <li><strong>L - Love:</strong> There is romantic love between you two.</li>
+      <li><strong>A - Affection:</strong> You share deep affection and care for each other.</li>
+      <li><strong>M - Marriage:</strong> You are destined to be married.</li>
+      <li><strong>E - Enemy:</strong> There may be rivalry between you two.</li>
+      <li><strong>S - Siblings:</strong> You share a sibling-like bond.</li>
+    </ul>
+    <p>Try our free FLAMES love calculator now and share the results with your friends! This is a classic name compatibility game enjoyed by millions worldwide.</p>
+    <footer>
+      <p>Built by <a href="https://www.linkedin.com/in/srinu-desetti/" rel="noopener">Srinu Desetti</a> |
+      <a href="https://github.com/webdevelopersrinu" rel="noopener">GitHub</a> |
+      <a href="mailto:webdeveloper.srinu9@gmail.com">Contact</a></p>
+    </footer>
+  </article>
+
   <script>
     const inp1 = document.getElementById('name1');
     const inp2 = document.getElementById('name2');
@@ -747,6 +877,10 @@
       const btn = document.getElementById('calcBtn');
       btn.disabled = true;
       btn.textContent = 'Calculating...';
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'calculate', { event_category: 'FLAMES', event_label: name1 + ' & ' + name2 });
+      }
 
       document.getElementById('idleState').classList.add('hidden');
       document.getElementById('stageDots').classList.add('active');
@@ -980,6 +1114,10 @@
       finalBox.classList.add('active');
 
       triggerCelebration(winnerLetter, rd.color);
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'result', { event_category: 'FLAMES', event_label: rd.label, value: name1 + ' & ' + name2 });
+      }
 
       document.getElementById('resetBtn').classList.add('active');
       btn.disabled = false;
